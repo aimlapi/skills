@@ -29,12 +29,12 @@ A request that fails validation lists every bad field in `error.details` (gatewa
 ```json
 {
   "error": {
-    "message": "Validation failed. Please check your request fields and values (including required params, allowed formats, and incompatible options) and try again.",
+    "message": "Validation failed. Check the request body and required fields, then try again.",
     "type": "invalid_request_error",
     "code": "request.validation_failed",
     "param": "lyrics",
     "request_id": "OQtn2ADiWhg5KEqO5pryE",
-    "next_step": "Fix the fields named in error.details and retry.",
+    "next_step": "Fix the invalid fields in the request and retry.",
     "details": [{ "path": "lyrics", "reason": "String must contain at least 10 character(s)", "code": "too_small" }]
   },
   "code": "request.validation_failed"
