@@ -1,6 +1,6 @@
 # Retry helpers
 
-Both retry only answers that came back quickly and say nothing ran: `429`, `500`, `502`, `503`. A `504` or a client timeout may mean the request is still running: see SKILL.md § Do not pay twice.
+Both retry only answers that came back quickly and say nothing ran: `429`, `500`, `502`, `503`. Every `429` carries `Retry-After` in seconds (a speed limit is `rate_limit.too_many_requests`, a spending cap `billing.spending_limit_reached`). A `504` or a client timeout may mean the request is still running: see SKILL.md § Do not pay twice.
 
 **A `200` can carry an error.** When a non-streaming answer takes longer than 60 seconds, the API sends a space every 15 seconds to keep the connection open, and the first space fixes the status at `200`. If the provider fails after that, the body is `{"error": {...}}` (after leading spaces, which JSON parsers skip) and there are no cost headers. So check the body, not only the status: `read_result` / `readResult` below do. Such a late error is not retried automatically: the request ran for over a minute, so let the caller decide.
 

@@ -4,6 +4,12 @@ All notable changes to this repository. Versions follow [semver](https://semver.
 
 ## [Unreleased]
 
+## [1.0.12] - 2026-12-28
+
+### Changed
+
+- `aimlapi-errors`: documents the public error contract: one OpenAI-compatible `error` object with `code`, top-level `code`, `next_step`, `request_id` matching `x-request-id`, `Retry-After` on every 429, distinct codes for spending caps (`billing.spending_limit_reached`) and speed limits (`rate_limit.too_many_requests`), machine-coded 401/403/404 errors, and `{code, message}` errors on async jobs (expired jobs say `deadline_exceeded`).
+
 ## [1.0.11] - 2026-11-26
 
 ### Fixed
